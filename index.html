@@ -2,13 +2,56 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
     <meta name="theme-color" content="#0a0b0d" />
     <meta name="description" content="WoodAura Interios is an interior design studio in Punpun, Patna. Explore interior ideas and enquire about your space." />
     <link rel="icon" type="image/svg+xml" href="/mark.svg" />
     <title>WoodAura Interios | Interior Design in Patna</title>
+    <script>
+      (function () {
+        var reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        var hash = window.location.hash;
+        var deepLink = hash && hash !== '#home' && hash !== '#';
+        if (!reduced && !deepLink) {
+          document.documentElement.classList.add('intro-active');
+        }
+      })();
+    </script>
+    <style>
+      html.intro-active .intro-overlay { opacity: 1; visibility: visible; }
+      html.intro-active { overflow: hidden; }
+      .intro-overlay {
+        position: fixed;
+        inset: 0;
+        z-index: 100;
+        background: #0a0b0d;
+        opacity: 0;
+        visibility: hidden;
+      }
+    </style>
+    <noscript><style>.intro-overlay{display:none!important;}html.intro-active{overflow:auto!important;}</style></noscript>
   </head>
   <body>
+    <div class="intro-overlay" id="intro-overlay" aria-label="WoodAura Interios opening animation" aria-hidden="true">
+      <div class="intro-grain" aria-hidden="true"></div>
+      <div class="intro-stage">
+        <div class="intro-mark" aria-hidden="true">
+          <svg class="intro-mark-svg" viewBox="0 0 48 48" fill="none">
+            <rect class="intro-mark-badge" width="48" height="48" rx="13" fill="#0052ff" style="transform-origin:24px 24px" />
+            <path class="intro-mark-roof" d="M9.5 24 24 11.5 38.5 24" stroke="#fff" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" />
+            <path class="intro-mark-w" d="M14.5 22.5 19 34l5-10 5 10 4.5-11.5" stroke="#fff" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+        </div>
+        <div class="intro-signature-host" id="intro-signature-host"></div>
+        <div class="intro-subtitle">INTERIOS</div>
+        <div class="intro-location"><span class="intro-location-line"></span> PUNPUN · PATNA <span class="intro-location-line"></span></div>
+      </div>
+      <div class="intro-footer">
+        <div class="intro-progress" aria-hidden="true"><span class="intro-progress-fill"></span></div>
+        <button class="intro-skip" id="intro-skip" type="button">Skip intro</button>
+      </div>
+      <div class="intro-edge" aria-hidden="true"></div>
+    </div>
     <a class="skip-link" href="#main">Skip to content</a>
     <header class="site-header">
       <div class="header-inner container">
@@ -45,6 +88,10 @@
               <a class="button button-primary button-large" href="#services">Explore services <span data-icon="arrow-right"></span></a>
               <a class="button button-outline button-large" href="#contact">Get in touch</a>
             </div>
+            <a class="hero-film-link" href="#film" id="hero-film-trigger">
+              <span class="hero-film-icon" data-icon="play"></span>
+              <span>Watch 60s studio film</span>
+            </a>
           </div>
           <div class="hero-bottom">
             <div class="slide-select" aria-label="Choose showcase image">
@@ -57,6 +104,34 @@
               <button type="button" class="round-button" id="previous-slide" aria-label="Previous showcase image"><span data-icon="arrow-left"></span></button>
               <button type="button" class="round-button" id="next-slide" aria-label="Next showcase image"><span data-icon="arrow-right"></span></button>
             </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section film-section" id="film" aria-label="WoodAura Interios studio film">
+        <div class="container">
+          <div class="section-heading">
+            <div>
+              <div class="eyebrow section-eyebrow"><span class="blue-dot"></span> STUDIO FILM</div>
+              <h2>WoodAura in 60 seconds</h2>
+            </div>
+            <p>A quick walkthrough of our interior design studio, spaces and services — explained in Hindi.</p>
+          </div>
+          <div class="film-frame" id="film-frame">
+            <video id="studio-film-video" class="film-video" playsinline preload="metadata" poster="/images/film-poster.jpg">
+              <source src="/videos/woodaura-explainer-hindi.mp4" type="video/mp4" />
+              Your browser does not support embedded video. You can download it below.
+            </video>
+            <button type="button" class="film-play-overlay" id="film-play-overlay" aria-label="Play 60 second WoodAura studio film">
+              <span class="film-play-circle" data-icon="play"></span>
+              <span class="film-play-pill">Play film · 01:00</span>
+            </button>
+          </div>
+          <div class="film-meta">
+            <span class="film-caption">16:9 HD · Hindi voiceover · English text</span>
+            <a class="film-download" href="/videos/woodaura-explainer-hindi.mp4" download="woodaura-explainer-hindi.mp4">
+              <span data-icon="download"></span> Download MP4
+            </a>
           </div>
         </div>
       </section>
@@ -138,7 +213,10 @@
       <div class="container footer-inner">
         <a class="brand" href="#home"><img src="/mark.svg" width="38" height="38" alt="" /><span class="brand-type"><strong>WoodAura</strong><small>INTERIOS</small></span></a>
         <span>Interior design · Punpun, Patna</span>
-        <a href="#home" class="text-link">Back to top <span data-icon="arrow-up"></span></a>
+        <div class="footer-actions">
+          <button type="button" id="replay-intro" class="footer-replay">Replay intro</button>
+          <a href="#home" class="text-link">Back to top <span data-icon="arrow-up"></span></a>
+        </div>
       </div>
     </footer>
 

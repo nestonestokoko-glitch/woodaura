@@ -1,4 +1,7 @@
 import './styles.css';
+import { initIntro } from './intro.js';
+
+initIntro();
 
 const icons = {
   'arrow-right': '<path d="M5 12h14m-6-6 6 6-6 6"/>',
@@ -8,6 +11,8 @@ const icons = {
   pin: '<path d="M20 10c0 5-8 11-8 11S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/>',
   menu: '<path d="M4 7h16M4 12h16M4 17h16"/>',
   close: '<path d="m6 6 12 12M18 6 6 18"/>',
+  play: '<path d="M8 5.5v13l10.5-6.5L8 5.5Z" fill="currentColor" stroke="none"/>',
+  download: '<path d="M12 4v11m-4.5-4.5L12 15l4.5-4.5M5 19.5h14"/>',
 };
 function icon(name) {
   return `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${icons[name]}</svg>`;
@@ -207,3 +212,31 @@ function updateNavigation() {
 }
 window.addEventListener('scroll', updateNavigation, { passive: true });
 updateNavigation();
+
+const filmVideo = document.getElementById('studio-film-video');
+const filmOverlay = document.getElementById('film-play-overlay');
+const heroFilmTrigger = document.getElementById('hero-film-trigger');
+
+function startStudioFilm() {
+  if (!filmVideo) return;
+  filmVideo.controls = true;
+  if (filmOverlay) filmOverlay.classList.add('is-hidden');
+  filmVideo.play().catch(() => {});
+}
+
+if (filmOverlay && filmVideo) {
+  filmOverlay.addEventListener('click', startStudioFilm);
+  filmVideo.addEventListener('play', () => {
+    filmVideo.controls = true;
+    filmOverlay.classList.add('is-hidden');
+  });
+}
+
+if (heroFilmTrigger) {
+  heroFilmTrigger.addEventListener('click', (event) => {
+    event.preventDefault();
+    const section = document.getElementById('film');
+    if (section) section.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    startStudioFilm();
+  });
+}
