@@ -1,6 +1,6 @@
-# WoodAura Interios
+# WoodAura Interiors
 
-A responsive interior design website preview for Arun Sharma in Punpun, Patna.
+A luxury interior design studio website for **Arun Sharma** in **Punpun, Patna, Bihar** — built with Vite, vanilla HTML/CSS/JS, **Cormorant Garamond** & **Jost** typography, and locally optimized WebP imagery.
 
 ## Run locally
 
@@ -9,26 +9,23 @@ npm install
 npm run dev
 ```
 
-Open the local address printed by Vite. To create and preview a production build, run `npm run build` and `npm run preview`.
+To build and preview a production bundle:
 
-## Edit the site
+```sh
+npm run build
+npm run preview
+```
 
-- `index.html` contains the main page, contact information and enquiry form.
-- `src/main.js` contains the showcase, suggested services, gallery and enquiry interactions.
-- `src/styles.css` contains the responsive design and colors.
-- `public/images/` contains the locally hosted inspiration images.
+## Structure
 
-The enquiry form opens a prefilled WhatsApp message for the visitor to review and send. It does not store submissions. The phone number is used for both calls and WhatsApp. Confirm that the number is registered with WhatsApp before publishing.
+- `index.html` — All 12 editorial sections, splash preloader, mobile drawer, portfolio lightbox, and floating quick-action dock.
+- `src/styles.css` — Complete ivory (`#F6F3ED`), ink (`#20201E`), and antique gold (`#B49A70`) design system.
+- `src/main.js` — Hero carousel, scroll reveals, portfolio filters & lightbox, materials carousel, testimonials switcher, FAQ accordion, mobile navigation drawer, and WhatsApp enquiry integration.
+- `public/images/` — Locally hosted optimized WebP images across hero, services, products, portfolio, materials, and founder portrait.
+- `public/videos/woodaura-explainer-hindi.mp4` — 60-second Hindi explainer video download asset.
 
-The services and stock imagery are examples for this preview. Replace them with the studio's confirmed services and actual project photos when available.
+## Before publishing
 
-## Image sources
-
-The images are locally optimized versions of Unsplash images used for inspiration:
-
-- [Living room](https://images.unsplash.com/photo-1600210492486-724fe5c67fb0)
-- [Kitchen](https://images.unsplash.com/photo-1556912172-45b7abe8b7e1)
-- [Bedroom](https://images.unsplash.com/photo-1505693416388-ac5ce068fe85)
-- [Contemporary lounge](https://images.unsplash.com/photo-1600607687939-ce8a6c25118c)
-- [Warm living space](https://images.unsplash.com/photo-1600210491892-03d54c0aaf87)
-- [Wood and stone accents](https://images.unsplash.com/photo-1600607687920-4e2a09cf159d)
+- Confirm the studio contact number (`+91 85215 33333`) for both phone calls and WhatsApp.
+- Replace the 3 testimonial placeholder cards with genuine customer reviews.
+- Replace placeholder social links (`instagram.com`, `facebook.com`, `pinterest.com`) with the studio's profile URLs.
